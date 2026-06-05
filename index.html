@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ICU Nursing Care Satisfaction Survey</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@300;400;600;700;900&family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --p: #7B2D8B; --p2: #0A3D62; --t: #1A8FA0; --a: #00c9b1;
+  --g: #27AE60; --r: #C0392B; --o: #E67E22;
+  --bg: #f5f0f8; --w: #fff; --lt: #f5eaf8; --lg: #f5f7fa;
+  --bd: #e0d0e8; --tx: #1a2e35; --mu: #6a8a93;
+}
+body { font-family: 'Noto Kufi Arabic','Inter',sans-serif; background: var(--bg); color: var(--tx); }
+
+.lang-bar { background: var(--p2); padding: 8px 20px; display: flex; justify-content: flex-end; gap: 8px; }
+.lb { padding: 5px 16px; border-radius: 20px; border: 2px solid rgba(255,255,255,0.3); background: transparent; color: rgba(255,255,255,0.7); font-size: .82rem; font-weight: 600; cursor: pointer; font-family: inherit; transition: all .2s; }
+.lb.on { background: var(--a); border-color: var(--a); color: #fff; }
+
+.hdr { background: linear-gradient(135deg, var(--p2), var(--p)); color: #fff; overflow: hidden; position: relative; }
+.hdr::after { content:''; position:absolute; bottom:-60px; right:-30px; width:200px; height:200px; background:rgba(0,201,177,.1); border-radius:50%; }
+.hdr-in { position:relative; z-index:1; padding:32px 28px 24px; display:flex; align-items:center; gap:16px; }
+.hdr-ic { width:56px; height:56px; background:rgba(255,255,255,.15); border-radius:14px; display:flex; align-items:center; justify-content:center; font-size:26px; flex-shrink:0; }
+.hdr h1 { font-size:1.3rem; font-weight:800; line-height:1.3; }
+.hdr h1 span { display:block; font-family:'Inter',sans-serif; font-size:.8rem; font-weight:400; opacity:.8; margin-top:3px; }
+.hdr p { font-size:.78rem; opacity:.8; margin-top:4px; line-height:1.5; }
+.badge { position:relative; z-index:1; margin:0 28px 16px; display:inline-flex; align-items:center; gap:6px; background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.25); border-radius:20px; padding:4px 12px; font-size:.72rem; color:rgba(255,255,255,.9); font-family:'Inter',sans-serif; }
+.pbw { background:rgba(255,255,255,.15); height:5px; }
+.pbf { height:100%; background:var(--a); transition:width .4s; width:0%; }
+
+.wrap { max-width:720px; margin:0 auto; padding:18px 12px 60px; }
+.page { display:none; animation:fi .3s ease; }
+.page.on { display:block; }
+@keyframes fi { from{opacity:0;transform:translateY(8px)} to{opacity:1;transform:translateY(0)} }
+
+.card { background:var(--w); border-radius:18px; padding:20px 18px; margin-bottom:16px; border:1px solid var(--bd); box-shadow:0 2px 10px rgba(123,45,139,.05); }
+
+.sec-title { font-size:.92rem; font-weight:700; color:var(--p2); display:flex; align-items:center; gap:9px; margin-bottom:16px; padding-bottom:10px; border-bottom:2px solid var(--lt); }
+.si { width:32px; height:32px; border-radius:9px; display:flex; align-items:center; justify-content:center; font-size:16px; flex-shrink:0; }
+.si-p{background:var(--lt)} .si-c{background:#e8f4e8} .si-m{background:#fef3e2} .si-e{background:#e8eef8} .si-s{background:#fce8f3} .si-o{background:#e8f7f9}
+.t-ar{display:block;font-size:.92rem;} .t-en{display:block;font-family:'Inter',sans-serif;font-size:.72rem;font-weight:500;color:var(--mu);margin-top:1px;}
+
+.tag { display:inline-block; font-size:.62rem; font-family:'Inter',sans-serif; font-weight:600; padding:2px 8px; border-radius:10px; margin-bottom:8px; }
+.th { background:#e8f0fe; color:#1a56c4; } .ta { background:#f0fdf4; color:#15803d; }
+
+.q { margin-bottom:20px; }
+.q:last-child{margin-bottom:0}
+.ql { font-size:.86rem; font-weight:600; color:var(--tx); margin-bottom:9px; line-height:1.5; }
+.qn { display:inline-flex; align-items:center; justify-content:center; width:20px; height:20px; background:var(--p); color:#fff; border-radius:50%; font-size:.66rem; font-weight:700; margin-left:7px; vertical-align:middle; }
+.la{display:block;} .le{display:block;font-family:'Inter',sans-serif;font-size:.75rem;font-weight:400;color:var(--mu);margin-top:1px;}
+.req{color:var(--r);}
+.hint{font-size:.74rem;color:var(--mu);margin-bottom:11px;}
+.he{font-family:'Inter',sans-serif;display:block;margin-top:1px;}
+.div{height:1px;background:var(--lt);margin:16px 0;}
+
+/* FREQ */
+.freq{display:flex;gap:5px;flex-wrap:wrap;}
+.freq input{display:none;}
+.freq label{flex:1;min-width:54px;padding:8px 4px;text-align:center;border:2px solid var(--bd);border-radius:11px;cursor:pointer;transition:all .2s;font-size:.68rem;font-weight:600;color:var(--mu);background:var(--lg);line-height:1.25;}
+.freq label .la{display:block;} .freq label .le{display:block;font-family:'Inter',sans-serif;font-size:.58rem;color:#9ab;margin-top:1px;}
+.freq input:checked+label{border-color:var(--p);background:var(--lt);color:var(--p);transform:translateY(-2px);box-shadow:0 4px 10px rgba(123,45,139,.15);}
+.freq label:hover{border-color:var(--p);color:var(--p);}
+
+/* YES/NO */
+.yn{display:flex;gap:10px;}
+.yn input{display:none;}
+.yn label{flex:1;padding:10px;text-align:center;border:2px solid var(--bd);border-radius:12px;cursor:pointer;font-size:.87rem;font-weight:600;transition:all .2s;color:var(--mu);background:var(--lg);}
+.yn label .le{font-family:'Inter',sans-serif;font-size:.73rem;font-weight:400;display:block;margin-top:2px;color:#9ab;}
+.yn input:checked+label.yes{border-color:var(--g);background:#eafaf1;color:var(--g);}
+.yn input:checked+label.no{border-color:var(--r);background:#fdf2f2;color:var(--r);}
+
+/* RADIO */
+.rg{display:flex;flex-direction:column;gap:7px;}
+.rg input{display:none;}
+.rg label{display:flex;align-items:center;gap:9px;padding:9px 12px;border:2px solid var(--bd);border-radius:11px;cursor:pointer;font-size:.84rem;transition:all .2s;background:var(--lg);color:var(--tx);}
+.rg label::before{content:'';width:16px;height:16px;border:2px solid var(--bd);border-radius:50%;flex-shrink:0;transition:all .2s;background:#fff;}
+.rg input:checked+label{border-color:var(--p);background:var(--lt);}
+.rg input:checked+label::before{border-color:var(--p);background:var(--p);box-shadow:inset 0 0 0 3px #fff;}
+.rg label .oa{display:block;font-weight:600;} .rg label .oe{display:block;font-family:'Inter',sans-serif;font-size:.72rem;color:var(--mu);}
+
+select,textarea{width:100%;border:2px solid var(--bd);border-radius:11px;padding:10px 13px;font-family:'Noto Kufi Arabic','Inter',sans-serif;font-size:.85rem;color:var(--tx);background:var(--lg);transition:border-color .2s;}
+textarea{resize:vertical;min-height:76px;}
+select:focus,textarea:focus{outline:none;border-color:var(--p);background:#fff;}
+
+/* STARS */
+.stars{display:flex;gap:5px;flex-direction:row-reverse;justify-content:flex-end;}
+.stars input{display:none;}
+.stars label{font-size:1.9rem;cursor:pointer;color:#ddd;transition:color .15s,transform .15s;}
+.stars label:hover,.stars label:hover~label,.stars input:checked~label{color:#f5a623;}
+.stars label:hover{transform:scale(1.1);}
+
+/* NPS */
+.nps{display:flex;gap:4px;flex-wrap:wrap;}
+.nps input{display:none;}
+.nps label{width:38px;height:38px;display:flex;align-items:center;justify-content:center;border:2px solid var(--bd);border-radius:9px;cursor:pointer;font-size:.8rem;font-weight:700;transition:all .2s;color:var(--mu);background:var(--lg);font-family:'Inter',sans-serif;}
+.nps input:checked+label{background:var(--p);border-color:var(--p);color:#fff;transform:scale(1.08);}
+.nps-l{display:flex;justify-content:space-between;margin-top:4px;font-size:.68rem;color:var(--mu);}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:12px 22px;border-radius:13px;border:none;font-family:'Noto Kufi Arabic','Inter',sans-serif;font-size:.9rem;font-weight:700;cursor:pointer;transition:all .2s;}
+.bp{background:linear-gradient(135deg,var(--p2),var(--p));color:#fff;box-shadow:0 4px 12px rgba(123,45,139,.25);}
+.bp:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(123,45,139,.35);}
+.bs{background:var(--w);color:var(--p2);border:2px solid var(--bd);}
+.bs:hover{border-color:var(--p);}
+.bg2{background:linear-gradient(135deg,#27ae60,#2ecc71);color:#fff;box-shadow:0 4px 12px rgba(39,174,96,.25);}
+.nav{display:flex;gap:10px;justify-content:space-between;margin-top:18px;}
+
+.dots{display:flex;gap:5px;justify-content:center;margin:16px 0 0;}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--bd);transition:all .3s;cursor:pointer;}
+.dot.on{background:var(--p);width:22px;border-radius:4px;}
+.dot.dn{background:var(--a);}
+
+.ty{text-align:center;padding:32px 14px;}
+.ty .bi{font-size:4rem;margin-bottom:14px;animation:bounce .6s ease;}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+.ty h2{font-size:1.4rem;font-weight:900;color:var(--p2);}
+.ty h2 span{display:block;font-family:'Inter',sans-serif;font-size:.95rem;font-weight:600;color:var(--p);margin-top:4px;}
+.ty p{color:var(--mu);font-size:.86rem;line-height:1.65;margin-top:10px;}
+
+.ss{margin-bottom:12px;}
+.sl{display:flex;justify-content:space-between;margin-bottom:5px;font-size:.8rem;}
+.sl span:first-child{font-weight:600;}
+.bw{height:7px;background:#eee;border-radius:5px;overflow:hidden;}
+.bf{height:100%;border-radius:5px;transition:width 1s ease;}
+.sb{text-align:center;margin-top:18px;padding:18px;background:linear-gradient(135deg,var(--p2),var(--p));border-radius:16px;color:#fff;}
+.sb .big{font-size:2.8rem;font-weight:900;}
+
+@media(max-width:460px){.freq label{padding:7px 3px;font-size:.62rem;} .nps label{width:32px;height:32px;font-size:.72rem;}}
+</style>
+</head>
+<body>
+
+<div class="lang-bar">
+  <button class="lb on" id="bAr" onclick="setLang('ar')">العربية</button>
+  <button class="lb" id="bEn" onclick="setLang('en')">English</button>
+</div>
+
+<div class="hdr">
+  <div class="hdr-in">
+    <div class="hdr-ic">👩‍⚕️</div>
+    <div>
+      <h1><span id="hT">استبيان رضا المرضى عن الرعاية التمريضية</span>
+          <span>ICU Nursing Care Satisfaction Survey</span></h1>
+      <p id="hD">وحدة العناية المركزة · للمريضات · نسعى لتقديم أفضل رعاية لمريضاتنا</p>
+    </div>
+  </div>
+  
+  <div class="pbw"><div class="pbf" id="pb"></div></div>
+</div>
+
+<div class="wrap">
+
+<!-- PAGE 1 -->
+<div class="page on" id="p1">
+<div class="card">
+  <div class="sec-title"><div class="si si-p">📋</div><div><span class="t-ar">البيانات الأساسية</span><span class="t-en">Basic Information</span></div></div>
+  <input type="hidden" name="gender" value="أنثى / Female">
+  <div class="q">
+    <div class="ql"><span class="la">الفئة العمرية <span class="req">*</span></span><span class="le">Age Group</span></div>
+    <select id="age">
+      <option value="">— اختر / Select —</option>
+      <option>أقل من 18 / Under 18</option><option>18–30</option><option>31–45</option>
+      <option>46–60</option><option>61–75</option><option>أكثر من 75 / Over 75</option>
+    </select>
+  </div>
+  <div class="q">
+    <div class="ql"><span class="la">مدة الإقامة في العناية المركزة <span class="req">*</span></span><span class="le">Length of ICU Stay</span></div>
+    <select id="stay">
+      <option value="">— اختر / Select —</option>
+      <option>أقل من 24 ساعة / Less than 24 hrs</option><option>1–3 أيام / Days</option>
+      <option>4–7 أيام / Days</option><option>8–14 يوم / Days</option><option>أكثر من 14 يوم / More than 14 days</option>
+    </select>
+  </div>
+  <div class="q">
+    <div class="ql"><span class="la">من يُجيب على الاستبيان؟</span><span class="le">Who is completing this survey?</span></div>
+    <div class="rg">
+      <input type="radio" name="resp" id="r1" value="Patient"><label for="r1"><div><span class="oa">المريضة نفسها</span><span class="oe">The patient herself</span></div></label>
+      <input type="radio" name="resp" id="r2" value="Family"><label for="r2"><div><span class="oa">ولية الأمر / أسرة</span><span class="oe">Guardian / Family</span></div></label>
+    </div>
+  </div>
+</div>
+<div class="nav"><div></div><button class="btn bp" onclick="go(1,2)">التالي / Next ←</button></div>
+</div>
+
+<!-- PAGE 2: Communication -->
+<div class="page" id="p2">
+<div class="card">
+  <div class="sec-title"><div class="si si-c">💬</div><div><span class="t-ar">التواصل التمريضي</span><span class="t-en">Nurse Communication</span></div></div>
+  
+  <div class="hint">كم مرة قام الممرضون بما يلي؟ <span class="he">How often did nurses do the following?</span></div>
+
+  <div class="q"><div class="ql"><span class="qn">1</span><span class="la">تعاملت الممرضات معك باحترام وكرامة</span><span class="le">Nurses treated you with courtesy and respect</span></div>
+  <div class="freq">
+    <input type="radio" name="q1" id="q1a" value="1"><label for="q1a"><span class="la">لا/أبداً</span><span class="le">Never</span></label>
+    <input type="radio" name="q1" id="q1b" value="2"><label for="q1b"><span class="la">أحياناً</span><span class="le">Sometimes</span></label>
+    <input type="radio" name="q1" id="q1c" value="3"><label for="q1c"><span class="la">في الغالب</span><span class="le">Usually</span></label>
+    <input type="radio" name="q1" id="q1d" value="4"><label for="q1d"><span class="la">دائماً</span><span class="le">Always</span></label>
+  </div></div><div class="div"></div>
+
+  <div class="q"><div class="ql"><span class="qn">2</span><span class="la">استمعت الممرضات إليك باهتمام</span><span class="le">Nurses listened carefully to you</span></div>
+  <div class="freq">
+    <input type="radio" name="q2" id="q2a" value="1"><label for="q2a"><span class="la">لا/أبداً</span><span class="le">Never</span></label>
+    <input type="radio" name="q2" id="q2b" value="2"><label for="q2b"><span class="la">أحياناً</span><span class="le">Sometimes</span></label>
+    <input type="radio" name="q2" id="q2c" value="3"><label for="q2c"><span class="la">في الغالب</span><span class="le">Usually</span></label>
+    <input type="radio" name="q2" id="q2d" value="4"><label for="q2d"><span class="la">دائماً</span><span class="le">Always</span></label>
+  </div></div><div class="div"></div>
+
+  <div class="q"><div class="ql"><span class="qn">3</span><span class="la">شرحت الممرضات الأمور بطريقة مفهومة</span><span class="le">Nurses explained things in a way you could understand</span></div>
+  <div class="freq">
+    <input type="radio" name="q3" id="q3a" value="1"><label for="q3a"><span class="la">لا/أبداً</span><span class="le">Never</span></label>
+    <input type="radio" name="q3" id="q3b" value="2"><label for="q3b"><span class="la">أحياناً</span><span class="le">Sometimes</span></label>
+    <input type="radio" name="q3" id="q3c" value="3"><label for="q3c"><span class="la">في الغالب</span><span class="le">Usually</span></label>
+    <input type="radio" name="q3" id="q3d" value="4"><label for="q3d"><span class="la">دائماً</span><span class="le">Always</span></label>
+  </div></div><div class="div"></div>
+
+  <div class="q"><div class="ql"><span class="qn">4</span><span class="la">استجابت الممرضات لطلباتك بسرعة</span><span class="le">Nurses responded to your requests promptly</span></div>
+  <div class="freq">
+    <input type="radio" name="q4" id="q4a" value="1"><label for="q4a"><span class="la">لا/أبداً</span><span class="le">Never</span></label>
+    <input type="radio" name="q4" id="q4b" value="2"><label for="q4b"><span class="la">أحياناً</span><span class="le">Sometimes</span></label>
+    <input type="radio" name="q4" id="q4c" value="3"><label for="q4c"><span class="la">في الغالب</span><span class="le">Usually</span></label>
+    <input type="radio" name="q4" id="q4d" value="4"><label for="q4d"><span class="la">دائماً</span><span class="le">Always</span></label>
+  </div></div>
+</div>
+<div class="nav"><button class="btn bs" onclick="go(2,1)">→ السابق / Back</button><button class="btn bp" onclick="go(2,3)">التالي / Next ←</button></div>
+</div>
+
+<!-- PAGE 3: Pain -->
+<div class="page" id="p3">
+<div class="card">
+  <div class="sec-title"><div class="si si-m">💊</div><div><span class="t-ar">إدارة الألم والراحة</span><span class="t-en">Pain Management & Comfort</span></div></div>
+  
+
+  <div class="q"><div class="ql"><span class="qn">5</span><span class="la">هل سألت الممرضات عن مستوى ألمك بانتظام؟</span><span class="le">Did nurses regularly ask about your pain level?</span></div>
+  <div class="freq">
+    <input type="radio" name="q5" id="q5a" value="1"><label for="q5a"><span class="la">لا/أبداً</span><span class="le">Never</span></label>
+    <input type="radio" name="q5" id="q5b" value="2"><label for="q5b"><span class="la">أحياناً</span><span class="le">Sometimes</span></label>
+    <input type="radio" name="q5" id="q5c" value="3"><label for="q5c"><span class="la">في الغالب</span><span class="le">Usually</span></label>
+    <input type="radio" name="q5" id="q5d" value="4"><label for="q5d"><span class="la">دائماً</span><span class="le">Always</span></label>
+  </div></div><div class="div"></div>
+
+  <div class="q"><div class="ql"><span class="qn">6</span><span class="la">هل تمكنت الممرضات من السيطرة على ألمك؟</span><span class="le">Did nurses do everything they could to control your pain?</span></div>
+  <div class="freq">
+    <input type="radio" name="q6" id="q6a" value="1"><label for="q6a"><span class="la">لا/أبداً</span><span class="le">Never</span></label>
+    <input type="radio" name="q6" id="q6b" value="2"><label for="q6b"><span class="la">أحياناً</span><span class="le">Sometimes</span></label>
+    <input type="radio" name="q6" id="q6c" value="3"><label for="q6c"><span class="la">في الغالب</span><span class="le">Usually</span></label>
+    <input type="radio" name="q6" id="q6d" value="4"><label for="q6d"><span class="la">دائماً</span><span class="le">Always</span></label>
+  </div></div><div class="div"></div>
+
+  <div class="q"><div class="ql"><span class="qn">7</span><span class="la">هل شرحت الممرضات الأدوية وآثارها الجانبية؟</span><span class="le">Did nurses explain medications and side effects?</span></div>
+  <div class="freq">
+    <input type="radio" name="q7" id="q7a" value="1"><label for="q7a"><span class="la">لا/أبداً</span><span class="le">Never</span></label>
+    <input type="radio" name="q7" id="q7b" value="2"><label for="q7b"><span class="la">أحياناً</span><span class="le">Sometimes</span></label>
+    <input type="radio" name="q7" id="q7c" value="3"><label for="q7c"><span class="la">في الغالب</span><span class="le">Usually</span></label>
+    <input type="radio" name="q7" id="q7d" value="4"><label for="q7d"><span class="la">دائماً</span><span class="le">Always</span></label>
+  </div></div><div class="div"></div>
+
+  <div class="q"><div class="ql"><span class="qn">8</span><span class="la">هل ساعدتك الممرضات على الحصول على راحة كافية؟</span><span class="le">Did nurses help ensure you got enough rest?</span></div>
+  <div class="freq">
+    <input type="radio" name="q8" id="q8a" value="1"><label for="q8a"><span class="la">لا/أبداً</span><span class="le">Never</span></label>
+    <input type="radio" name="q8" id="q8b" value="2"><label for="q8b"><span class="la">أحياناً</span><span class="le">Sometimes</span></label>
+    <input type="radio" name="q8" id="q8c" value="3"><label for="q8c"><span class="la">في الغالب</span><span class="le">Usually</span></label>
+    <input type="radio" name="q8" id="q8d" value="4"><label for="q8d"><span class="la">دائماً</span><span class="le">Always</span></label>
+  </div></div>
+</div>
+<div class="nav"><button class="btn bs" onclick="go(3,2)">→ السابق / Back</button><button class="btn bp" onclick="go(3,4)">التالي / Next ←</button></div>
+</div>
+
+<!-- PAGE 4: Education -->
+<div class="page" id="p4">
+<div class="card">
+  <div class="sec-title"><div class="si si-e">📚</div><div><span class="t-ar">التثقيف الصحي وتعليمات الخروج</span><span class="t-en">Education & Discharge</span></div></div>
+  
+
+  <div class="q"><div class="ql"><span class="qn">9</span><span class="la">هل أعطتك الممرضات معلومات كافية عن حالتك؟</span><span class="le">Did nurses give you enough information about your condition?</span></div>
+  <div class="yn">
+    <input type="radio" name="q9" id="q9y" value="4"><label for="q9y" class="yes">✅ نعم<span class="le">Yes</span></label>
+    <input type="radio" name="q9" id="q9n" value="1"><label for="q9n" class="no">❌ لا<span class="le">No</span></label>
+  </div></div><div class="div"></div>
+
+  <div class="q"><div class="ql"><span class="qn">10</span><span class="la">وضوح تعليمات الرعاية الذاتية عند الخروج</span><span class="le">Clarity of self-care instructions at discharge</span></div>
+  <div class="freq">
+    <input type="radio" name="q10" id="q10a" value="1"><label for="q10a"><span class="la">لا/أبداً</span><span class="le">Never</span></label>
+    <input type="radio" name="q10" id="q10b" value="2"><label for="q10b"><span class="la">أحياناً</span><span class="le">Sometimes</span></label>
+    <input type="radio" name="q10" id="q10c" value="3"><label for="q10c"><span class="la">في الغالب</span><span class="le">Usually</span></label>
+    <input type="radio" name="q10" id="q10d" value="4"><label for="q10d"><span class="la">دائماً</span><span class="le">Always</span></label>
+  </div></div><div class="div"></div>
+
+  <div class="q"><div class="ql"><span class="qn">11</span><span class="la">هل شرحت الممرضات علامات الخطر التي تستدعي العودة؟</span><span class="le">Did nurses explain warning signs requiring return to hospital?</span></div>
+  <div class="yn">
+    <input type="radio" name="q11" id="q11y" value="4"><label for="q11y" class="yes">✅ نعم<span class="le">Yes</span></label>
+    <input type="radio" name="q11" id="q11n" value="1"><label for="q11n" class="no">❌ لا<span class="le">No</span></label>
+  </div></div><div class="div"></div>
+
+  <div class="q"><div class="ql"><span class="qn">12</span><span class="la">هل أُبلغت أسرتك بكيفية رعايتها بعد الخروج؟</span><span class="le">Was your family informed how to care for you after discharge?</span></div>
+  <div class="yn">
+    <input type="radio" name="q12" id="q12y" value="4"><label for="q12y" class="yes">✅ نعم<span class="le">Yes</span></label>
+    <input type="radio" name="q12" id="q12n" value="1"><label for="q12n" class="no">❌ لا<span class="le">No</span></label>
+  </div></div>
+</div>
+<div class="nav"><button class="btn bs" onclick="go(4,3)">→ السابق / Back</button><button class="btn bp" onclick="go(4,5)">التالي / Next ←</button></div>
+</div>
+
+<!-- PAGE 5: Safety -->
+<div class="page" id="p5">
+<div class="card">
+  <div class="sec-title"><div class="si si-s">🤝</div><div><span class="t-ar">الدعم النفسي والسلامة</span><span class="t-en">Emotional Support & Safety</span></div></div>
+  
+
+  <div class="q"><div class="ql"><span class="qn">13</span><span class="la">هل أبدت الممرضات اهتماماً بحالتك النفسية؟</span><span class="le">Did nurses show concern for your emotional well-being?</span></div>
+  <div class="freq">
+    <input type="radio" name="q13" id="q13a" value="1"><label for="q13a"><span class="la">لا/أبداً</span><span class="le">Never</span></label>
+    <input type="radio" name="q13" id="q13b" value="2"><label for="q13b"><span class="la">أحياناً</span><span class="le">Sometimes</span></label>
+    <input type="radio" name="q13" id="q13c" value="3"><label for="q13c"><span class="la">في الغالب</span><span class="le">Usually</span></label>
+    <input type="radio" name="q13" id="q13d" value="4"><label for="q13d"><span class="la">دائماً</span><span class="le">Always</span></label>
+  </div></div><div class="div"></div>
+
+  <div class="q"><div class="ql"><span class="qn">14</span><span class="la">هل احترمت الممرضات خصوصيتك؟</span><span class="le">Did nurses respect your privacy at all times?</span></div>
+  <div class="freq">
+    <input type="radio" name="q14" id="q14a" value="1"><label for="q14a"><span class="la">لا/أبداً</span><span class="le">Never</span></label>
+    <input type="radio" name="q14" id="q14b" value="2"><label for="q14b"><span class="la">أحياناً</span><span class="le">Sometimes</span></label>
+    <input type="radio" name="q14" id="q14c" value="3"><label for="q14c"><span class="la">في الغالب</span><span class="le">Usually</span></label>
+    <input type="radio" name="q14" id="q14d" value="4"><label for="q14d"><span class="la">دائماً</span><span class="le">Always</span></label>
+  </div></div><div class="div"></div>
+
+  <div class="q"><div class="ql"><span class="qn">15</span><span class="la">هل عرّفت الممرضات عن أنفسهن عند بداية كل دوام؟</span><span class="le">Did nurses introduce themselves at the start of each shift?</span></div>
+  <div class="yn">
+    <input type="radio" name="q15" id="q15y" value="4"><label for="q15y" class="yes">✅ نعم<span class="le">Yes</span></label>
+    <input type="radio" name="q15" id="q15n" value="1"><label for="q15n" class="no">❌ لا<span class="le">No</span></label>
+  </div></div><div class="div"></div>
+
+  <div class="q"><div class="ql"><span class="qn">16</span><span class="la">هل أُبلغتِ بالتغييرات في رعايتك عند تسليم الدوام؟</span><span class="le">Were you informed of care changes during shift handover?</span></div>
+  <div class="yn">
+    <input type="radio" name="q16" id="q16y" value="4"><label for="q16y" class="yes">✅ نعم<span class="le">Yes</span></label>
+    <input type="radio" name="q16" id="q16n" value="1"><label for="q16n" class="no">❌ لا<span class="le">No</span></label>
+  </div></div><div class="div"></div>
+
+  <div class="q"><div class="ql"><span class="qn">17</span><span class="la">هل اتخذت الممرضات إجراءات كافية للوقاية من السقوط؟</span><span class="le">Did nurses take adequate measures to prevent falls?</span></div>
+  <div class="freq">
+    <input type="radio" name="q17" id="q17a" value="1"><label for="q17a"><span class="la">لا/أبداً</span><span class="le">Never</span></label>
+    <input type="radio" name="q17" id="q17b" value="2"><label for="q17b"><span class="la">أحياناً</span><span class="le">Sometimes</span></label>
+    <input type="radio" name="q17" id="q17c" value="3"><label for="q17c"><span class="la">في الغالب</span><span class="le">Usually</span></label>
+    <input type="radio" name="q17" id="q17d" value="4"><label for="q17d"><span class="la">دائماً</span><span class="le">Always</span></label>
+  </div></div>
+</div>
+<div class="nav"><button class="btn bs" onclick="go(5,4)">→ السابق / Back</button><button class="btn bp" onclick="go(5,6)">التالي / Next ←</button></div>
+</div>
+
+<!-- PAGE 6: Overall -->
+<div class="page" id="p6">
+<div class="card">
+  <div class="sec-title"><div class="si si-o">⭐</div><div><span class="t-ar">التقييم الختامي</span><span class="t-en">Overall Rating</span></div></div>
+
+  <div class="q">
+    <div class="ql"><span class="la">تقييمك الإجمالي للرعاية التمريضية <span class="req">*</span></span><span class="le">Overall rating of nursing care received</span></div>
+    <div class="stars">
+      <input type="radio" name="ov" id="s5" value="5"><label for="s5">★</label>
+      <input type="radio" name="ov" id="s4" value="4"><label for="s4">★</label>
+      <input type="radio" name="ov" id="s3" value="3"><label for="s3">★</label>
+      <input type="radio" name="ov" id="s2" value="2"><label for="s2">★</label>
+      <input type="radio" name="ov" id="s1" value="1"><label for="s1">★</label>
+    </div>
+  </div><div class="div"></div>
+
+  <div class="q">
+    <div class="ql"><span class="la">ما مدى احتمال توصيتك بالفريق التمريضي؟</span><span class="le">How likely are you to recommend the nursing team?</span></div>
+    <div class="nps">
+      <input type="radio" name="nps" id="n0" value="0"><label for="n0">0</label>
+      <input type="radio" name="nps" id="n1" value="1"><label for="n1">1</label>
+      <input type="radio" name="nps" id="n2" value="2"><label for="n2">2</label>
+      <input type="radio" name="nps" id="n3" value="3"><label for="n3">3</label>
+      <input type="radio" name="nps" id="n4" value="4"><label for="n4">4</label>
+      <input type="radio" name="nps" id="n5" value="5"><label for="n5">5</label>
+      <input type="radio" name="nps" id="n6" value="6"><label for="n6">6</label>
+      <input type="radio" name="nps" id="n7" value="7"><label for="n7">7</label>
+      <input type="radio" name="nps" id="n8" value="8"><label for="n8">8</label>
+      <input type="radio" name="nps" id="n9" value="9"><label for="n9">9</label>
+      <input type="radio" name="nps" id="n10" value="10"><label for="n10">10</label>
+    </div>
+    <div class="nps-l"><span>غير محتمل / Not likely</span><span>محتمل جداً / Very likely</span></div>
+  </div><div class="div"></div>
+
+  <div class="q">
+    <div class="ql"><span class="la">ما الذي أعجبك أكثر في الرعاية التمريضية؟</span><span class="le">What did you appreciate most about the nursing care?</span></div>
+    <textarea id="pos" placeholder="شاركنا ما أعجبك... / Share what you liked..."></textarea>
+  </div>
+  <div class="q">
+    <div class="ql"><span class="la">ما الذي تقترح تحسينه؟</span><span class="le">What could nurses improve?</span></div>
+    <textarea id="imp" placeholder="اقتراحاتك تساعدنا... / Your suggestions help us..."></textarea>
+  </div>
+</div>
+<div class="nav"><button class="btn bs" onclick="go(6,5)">→ السابق / Back</button><button class="btn bg2" onclick="submit()">✓ إرسال / Submit</button></div>
+</div>
+
+<!-- PAGE 7: Thank you -->
+<div class="page" id="p7">
+<div class="card">
+  <div class="ty">
+    <div class="bi">💜</div>
+    <h2>شكراً جزيلاً على مشاركتكم<span>Thank you for your feedback</span></h2>
+    <p>آراء مريضاتنا تساعد الفريق التمريضي على تقديم رعاية أفضل.<br>
+    <span style="font-family:'Inter',sans-serif;font-size:.8rem;">Your feedback helps our nursing team deliver better care for every patient.</span></p>
+  </div>
+</div>
+<div class="card">
+  <div class="sec-title"><div class="si si-o">📊</div><div><span class="t-ar">ملخص تقييمك</span><span class="t-en">Your Rating Summary</span></div></div>
+  <div id="sum"></div>
+</div>
+<div style="text-align:center;margin-top:16px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+  <button class="btn bs" onclick="window.print()">🖨️ طباعة / Print</button>
+  <button class="btn bp" onclick="reset()">📝 استبيان جديد / New Survey</button>
+</div>
+</div>
+
+<div class="dots" id="dots">
+  <div class="dot on"></div><div class="dot"></div><div class="dot"></div>
+  <div class="dot"></div><div class="dot"></div><div class="dot"></div>
+</div>
+</div>
+
+<script>
+let cur=1;
+const total=6;
+
+function setLang(l){
+  document.getElementById('bAr').classList.toggle('on',l==='ar');
+  document.getElementById('bEn').classList.toggle('on',l==='en');
+  document.documentElement.setAttribute('dir',l==='ar'?'rtl':'ltr');
+  document.getElementById('hT').textContent=l==='ar'?'استبيان رضا المرضى عن الرعاية التمريضية':'ICU Nursing Care Satisfaction Survey';
+  document.getElementById('hD').textContent=l==='ar'?'وحدة العناية المركزة · للمريضات':'Intensive Care Unit';
+}
+
+function upd(){
+  document.getElementById('pb').style.width=(((cur-1)/total)*100)+'%';
+  document.querySelectorAll('.dot').forEach((d,i)=>{
+    d.classList.remove('on','dn');
+    if(i+1===cur)d.classList.add('on');
+    else if(i+1<cur)d.classList.add('dn');
+  });
+}
+
+function show(n){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('on'));
+  document.getElementById('p'+n).classList.add('on');
+  cur=n; upd();
+  window.scrollTo({top:0,behavior:'smooth'});
+  if(n===7)document.getElementById('dots').style.display='none';
+}
+
+function go(from,to){show(to);}
+
+function avg(qs){
+  let t=0,c=0;
+  qs.forEach(q=>{
+    const el=document.querySelector(`input[name="${q}"]:checked`);
+    if(el){t+=parseInt(el.value);c++;}
+  });
+  return c>0?(t/c).toFixed(1):0;
+}
+
+function submit(){
+  const ov=document.querySelector('input[name="ov"]:checked');
+  if(!ov){alert('يرجى إعطاء تقييم بالنجوم / Please provide a star rating');return;}
+
+  // Collect all answers
+  const get = (name) => { const el = document.querySelector('input[name="'+name+'"]:checked'); return el ? el.value : ''; };
+  const payload = {
+    age:      document.getElementById('age').value,
+    stay:     document.getElementById('stay').value,
+    respondent: get('resp'),
+    q1:get('q1'),q2:get('q2'),q3:get('q3'),q4:get('q4'),
+    q5:get('q5'),q6:get('q6'),q7:get('q7'),q8:get('q8'),
+    q9:get('q9'),q10:get('q10'),q11:get('q11'),q12:get('q12'),
+    q13:get('q13'),q14:get('q14'),q15:get('q15'),q16:get('q16'),q17:get('q17'),
+    overall: ov.value,
+    nps: get('nps'),
+    positive: document.getElementById('pos').value,
+    improve:  document.getElementById('imp').value,
+  };
+
+  // Send to Google Sheets
+  fetch('https://script.google.com/macros/s/AKfycbyKt6UvE46aeN_nZa46I9AxUYixqequZRQd5HyJNjEbhWXD-aLDNrW5DMn7XwjRuYSLwA/exec', {
+    method: 'POST',
+    mode: 'no-cors',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload)
+  }).catch(()=>{});
+  const secs=[
+    {ar:'التواصل التمريضي',en:'Nurse Communication',qs:['q1','q2','q3','q4']},
+    {ar:'إدارة الألم',en:'Pain Management',qs:['q5','q6','q7','q8']},
+    {ar:'التثقيف والخروج',en:'Education & Discharge',qs:['q9','q10','q11','q12']},
+    {ar:'الدعم والسلامة',en:'Support & Safety',qs:['q13','q14','q15','q16','q17']},
+  ];
+  let html='<div style="display:grid;gap:12px;">';
+  secs.forEach(s=>{
+    const a=avg(s.qs);
+    const p=Math.round((a/4)*100);
+    const c=p>=80?'#27ae60':p>=60?'#f39c12':'#e74c3c';
+    html+=`<div class="ss"><div class="sl"><span>${s.ar} <span style="font-family:'Inter',sans-serif;font-size:.68rem;color:#9ab">${s.en}</span></span><span style="color:${c};font-weight:700">${p}%</span></div><div class="bw"><div class="bf" style="width:${p}%;background:${c}"></div></div></div>`;
+  });
+  const all=avg(['q1','q2','q3','q4','q5','q6','q7','q8','q9','q10','q11','q12','q13','q14','q15','q16','q17']);
+  const op=Math.round((parseFloat(all)/4)*100);
+  html+=`</div><div class="sb"><div class="big">${op}%</div><div style="opacity:.85;font-size:.88rem;margin-top:3px">معدل الرضا الإجمالي</div><div style="font-family:'Inter',sans-serif;font-size:.75rem;opacity:.65">Overall Nursing Satisfaction</div><div style="margin-top:8px;font-size:.8rem;opacity:.7">${'⭐'.repeat(parseInt(ov.value))}</div></div>`;
+  document.getElementById('sum').innerHTML=html;
+  show(7);
+}
+
+function reset(){
+  document.querySelectorAll('input[type="radio"]').forEach(r=>r.checked=false);
+  document.querySelectorAll('textarea').forEach(t=>t.value='');
+  document.querySelectorAll('select').forEach(s=>s.selectedIndex=0);
+  document.getElementById('dots').style.display='flex';
+  show(1);
+}
+upd();
+</script>
+</body>
+</html>
